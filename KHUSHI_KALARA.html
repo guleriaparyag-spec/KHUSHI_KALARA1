@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Kalra | Food Technology Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep-green: #1A3A2A;
+    --mid-green: #2D5A3D;
+    --sage: #7A9E87;
+    --sage-light: #B8D4C0;
+    --charcoal: #2C2C2C;
+    --text-muted: #6B6B6B;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 8px 40px rgba(26,58,42,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--deep-green);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep-green);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 100px 80px 80px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(122,158,135,0.1) 0%, transparent 40%),
+      repeating-linear-gradient(
+        45deg,
+        transparent, transparent 60px,
+        rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px
+      );
+  }
+  .hero-deco {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    background: linear-gradient(135deg, var(--mid-green) 0%, #0F2218 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-deco::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 0.75rem;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: #FFFFFF; letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold-light);
+    font-weight: 300;
+  }
+  .hero-subtitle {
+    margin-top: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; color: var(--sage-light);
+    font-weight: 300; letter-spacing: 0.04em;
+  }
+  .hero-tagline {
+    margin-top: 24px;
+    color: rgba(255,255,255,0.55); font-size: 0.9rem;
+    line-height: 1.7; max-width: 460px;
+  }
+  .hero-stats {
+    margin-top: 48px;
+    display: flex; gap: 40px;
+  }
+  .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: #fff;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--sage); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* floating labels */
+  .hero-floating {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    z-index: 3; display: flex; flex-direction: column; gap: 16px;
+    align-items: flex-end;
+  }
+  .badge {
+    background: rgba(250,247,242,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    backdrop-filter: blur(8px);
+    padding: 10px 18px; border-radius: 4px;
+    color: rgba(255,255,255,0.85); font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+  .badge:nth-child(2) { animation-delay: 1s; }
+  .badge:nth-child(3) { animation-delay: 2s; }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  /* ── SECTION BASE ── */
+  section { padding: 96px 80px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .section-label::after { content: ''; width: 48px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; color: var(--deep-green);
+    line-height: 1.15; margin-bottom: 48px;
+  }
+  .section-title em { font-style: italic; color: var(--mid-green); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p {
+    color: var(--text-muted); line-height: 1.85; font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--deep-green); font-weight: 600; }
+  .about-info { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .info-item {
+    display: flex; gap: 16px;
+    padding: 14px 20px;
+    background: var(--cream); border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+  }
+  .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); font-weight: 600; min-width: 100px; }
+  .info-val { font-size: 0.88rem; color: var(--charcoal); font-weight: 500; }
+
+  /* SWOT */
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 8px; overflow: hidden; }
+  .swot-card { padding: 32px; }
+  .swot-card:nth-child(1) { background: var(--deep-green); color: #fff; }
+  .swot-card:nth-child(2) { background: var(--mid-green); color: #fff; }
+  .swot-card:nth-child(3) { background: #F0EDE7; }
+  .swot-card:nth-child(4) { background: #E8E3DA; }
+  .swot-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .swot-card:nth-child(1) .swot-letter,
+  .swot-card:nth-child(2) .swot-letter { color: var(--gold); }
+  .swot-card:nth-child(3) .swot-letter,
+  .swot-card:nth-child(4) .swot-letter { color: var(--deep-green); }
+  .swot-heading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 16px; opacity: 0.7; }
+  .swot-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .swot-list li { font-size: 0.85rem; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; }
+  .swot-list li::before { content: '—'; opacity: 0.5; flex-shrink: 0; margin-top: 1px; }
+  .swot-card:nth-child(1) .swot-list li,
+  .swot-card:nth-child(2) .swot-list li { color: rgba(255,255,255,0.85); }
+  .swot-card:nth-child(3) .swot-list li,
+  .swot-card:nth-child(4) .swot-list li { color: var(--charcoal); }
+
+  /* ── EDUCATION ── */
+  .education { background: var(--cream); }
+  .edu-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .edu-timeline::before {
+    content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), var(--sage));
+  }
+  .edu-item {
+    display: grid; grid-template-columns: 56px 1fr; gap: 24px;
+    padding-bottom: 40px; position: relative;
+  }
+  .edu-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--deep-green); border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; z-index: 1;
+    color: var(--gold); font-size: 1rem;
+  }
+  .edu-card {
+    background: white; border-radius: 8px;
+    border: 1px solid var(--border); padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  .edu-year {
+    font-size: 0.72rem; color: var(--gold); letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 6px;
+  }
+  .edu-inst { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--deep-green); font-weight: 600; margin-bottom: 4px; }
+  .edu-degree { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px; }
+  .edu-score {
+    display: inline-block; background: var(--cream); border: 1px solid var(--border);
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 0.8rem; color: var(--deep-green); font-weight: 600;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certifications { background: var(--deep-green); }
+  .certifications .section-title { color: #fff; }
+  .certifications .section-title em { color: var(--gold-light); }
+  .certifications .section-label { color: var(--gold); }
+  .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cert-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 28px;
+    transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .cert-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .cert-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-3px);
+  }
+  .cert-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .cert-name { color: #fff; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  .cert-issuer { color: var(--sage); font-size: 0.78rem; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .cert-tag {
+    display: inline-block; background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light);
+    font-size: 0.68rem; padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .cert-recommended { border-color: rgba(201,168,76,0.5); }
+  .cert-recommended .cert-tag { background: rgba(201,168,76,0.25); }
+  .rec-label {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 0.65rem; color: var(--gold); letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 600;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--warm-white); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .exp-card {
+    background: white; border-radius: 8px;
+    border: 1px solid var(--border); padding: 32px;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .exp-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--deep-green), var(--sage));
+  }
+  .exp-org { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--deep-green); font-weight: 600; margin-bottom: 6px; }
+  .exp-period { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
+  .exp-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.7; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .exp-tag {
+    background: var(--cream); border: 1px solid var(--border);
+    color: var(--deep-green); font-size: 0.72rem; padding: 4px 10px; border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--cream); }
+  .skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .skill-group-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    color: var(--deep-green); margin-bottom: 24px; font-weight: 600;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .skill-bar-item { margin-bottom: 20px; }
+  .skill-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .skill-bar-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+  .skill-bar-pct { font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+  .skill-bar-track { height: 4px; background: #E8E3DA; border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--deep-green), var(--sage));
+    animation: fillBar 1.5s ease-out forwards;
+    transform-origin: left;
+  }
+  @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .soft-skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .soft-pill {
+    background: var(--warm-white); border: 1px solid var(--border);
+    color: var(--deep-green); padding: 8px 18px; border-radius: 40px;
+    font-size: 0.83rem; font-weight: 500;
+    transition: all 0.3s; cursor: default;
+  }
+  .soft-pill:hover { background: var(--deep-green); color: white; border-color: var(--deep-green); }
+
+  .stat-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 0; }
+  .stat-tool {
+    background: white; border: 1px solid var(--border); border-radius: 6px;
+    padding: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .stat-tool-icon { font-size: 1.4rem; }
+  .stat-tool-name { font-size: 0.83rem; font-weight: 600; color: var(--deep-green); }
+  .stat-tool-desc { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* ── ACTIVITIES ── */ */
+  .activities { background: var(--cream); }
+  .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .activity-card {
+    padding: 28px; border-radius: 8px; border: 1px solid var(--border);
+    background: white; box-shadow: var(--shadow);
+    transition: transform 0.3s;
+  }
+  .activity-card:hover { transform: translateY(-4px); }
+  .activity-type {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em;
+    font-weight: 600; margin-bottom: 10px;
+    padding: 3px 10px; border-radius: 20px; display: inline-block;
+  }
+  .type-curricular { background: rgba(26,58,42,0.1); color: var(--deep-green); }
+  .type-co { background: rgba(201,168,76,0.15); color: #8B6914; }
+  .type-extra { background: rgba(122,158,135,0.2); color: var(--mid-green); }
+  .activity-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--deep-green); margin-bottom: 6px; font-weight: 600; }
+  .activity-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── FUTURE ROADMAP ── */
+  .roadmap { background: var(--deep-green); }
+  .roadmap .section-title { color: white; }
+  .roadmap .section-title em { color: var(--gold-light); }
+  .roadmap .section-label { color: var(--gold); }
+  .roadmap-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; margin-top: 16px; }
+  .roadmap-timeline::before {
+    content: ''; position: absolute;
+    top: 32px; left: 12.5%; right: 12.5%; height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--sage), var(--gold));
+  }
+  .roadmap-step { display: flex; flex-direction: column; align-items: center; padding: 0 12px; }
+  .roadmap-dot {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; position: relative; z-index: 1; margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .roadmap-step:hover .roadmap-dot { background: var(--gold); }
+  .roadmap-phase { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .roadmap-title { color: white; font-weight: 600; font-size: 0.9rem; text-align: center; margin-bottom: 8px; }
+  .roadmap-detail { font-size: 0.78rem; color: var(--sage); text-align: center; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contact-text p { color: var(--text-muted); line-height: 1.8; font-size: 0.92rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: center;
+    padding: 16px 20px; background: white; border-radius: 6px;
+    border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    font-size: 0.87rem;
+  }
+  .contact-item-icon { font-size: 1.2rem; }
+  .contact-item-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); font-weight: 600; }
+  .contact-item-val { color: var(--deep-green); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); padding: 32px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--gold); letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+  .fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    nav .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 64px; }
+    .hero-deco { display: none; }
+    .hero-floating { display: none; }
+    .about-grid, .skills-container, .exp-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+    .activities-grid { grid-template-columns: 1fr 1fr; }
+    .roadmap-timeline { grid-template-columns: 1fr 1fr; }
+    .roadmap-timeline::before { display: none; }
+    .swot-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Khushi Kalra</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-in">Food Technology</div>
+    <h1 class="fade-in">Khushi <em>Kalra</em></h1>
+    <div class="hero-subtitle fade-in">B.Tech Food Technology · Lovely Professional University</div>
+    <p class="hero-tagline fade-in">
+      Aspiring Quality Control & Quality Assurance specialist with a passion for food safety, 
+      sustainable practices, and building systems that protect consumer health. 
+      Currently in 2nd Semester, building the foundation for a career in food quality excellence.
+    </p>
+    <div class="hero-stats fade-in">
+      <div class="stat">
+        <div class="stat-num">2nd</div>
+        <div class="stat-label">Semester</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Events Managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">QC/QA</div>
+        <div class="stat-label">Target Field</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-floating">
+    <div class="badge"><span class="dot"></span> FSSAI Regulations</div>
+    <div class="badge"><span class="dot"></span> Food Safety & HACCP</div>
+    <div class="badge"><span class="dot"></span> Quality Assurance</div>
+    <div class="badge"><span class="dot"></span> Event Leadership</div>
+  </div>
+</section>
+
+<!-- ABOUT + SWOT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Who I Am &<br><em>Where I'm Headed</em></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am <strong>Khushi Kalra</strong>, a 2nd-semester B.Tech Food Technology student at 
+        <strong>Lovely Professional University</strong>, Punjab. My academic journey is driven by 
+        a deep interest in ensuring the safety and quality of the food that reaches consumers every day.
+      </p>
+      <p>
+        My target career lies in <strong>Quality Control (QC) and Quality Assurance (QA)</strong> — 
+        fields that sit at the intersection of science, regulation, and consumer welfare. 
+        I believe that every food product on a shelf is a promise, and QC/QA professionals are 
+        the ones who keep that promise.
+      </p>
+      <p>
+        Beyond academics, I actively serve as an organizer within <strong>Vibranta</strong>, 
+        LPU's premier student organization, where I have led and coordinated multiple large-scale 
+        university events. I supplement this with NPTEL SWAYAM coursework and participation in 
+        Agriculture Block initiatives, building both technical and leadership competencies.
+      </p>
+      <div class="about-info">
+        <div class="info-item">
+          <span class="info-label">University</span>
+          <span class="info-val">Lovely Professional University, Punjab</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Program</span>
+          <span class="info-val">B.Tech Food Technology (2nd Semester)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Target Role</span>
+          <span class="info-val">Quality Control & Quality Assurance Specialist</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Organization</span>
+          <span class="info-val">Vibranta — Event Management Division</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Location</span>
+          <span class="info-val">Phagwara, Punjab, India</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">SWOT Analysis</div>
+      <div style="margin-bottom: 20px;"></div>
+      <div class="swot-grid">
+        <div class="swot-card">
+          <div class="swot-letter">S</div>
+          <div class="swot-heading">Strengths</div>
+          <ul class="swot-list">
+            <li>Strong academic foundation in Food Science</li>
+            <li>Practical event management & leadership</li>
+            <li>Proactive self-learning via NPTEL, Udemy</li>
+            <li>Communication & interpersonal skills</li>
+            <li>Early focus on food safety certifications</li>
+          </ul>
+        </div>
+        <div class="swot-card">
+          <div class="swot-letter">W</div>
+          <div class="swot-heading">Weaknesses</div>
+          <ul class="swot-list">
+            <li>Limited industry internship experience</li>
+            <li>Statistical tools still in learning phase</li>
+            <li>Research publication experience needed</li>
+            <li>Lab & instrumentation exposure limited</li>
+          </ul>
+        </div>
+        <div class="swot-card">
+          <div class="swot-letter">O</div>
+          <div class="swot-heading">Opportunities</div>
+          <ul class="swot-list">
+            <li>Growing QC/QA demand in Indian food industry</li>
+            <li>FSSAI & FSSC 22000 certification pathways</li>
+            <li>LPU industry tie-ups for internships</li>
+            <li>Government food safety initiatives expanding</li>
+            <li>Export-quality food sector booming</li>
+          </ul>
+        </div>
+        <div class="swot-card">
+          <div class="swot-letter">T</div>
+          <div class="swot-heading">Threats</div>
+          <ul class="swot-list">
+            <li>Competitive job market in food sector</li>
+            <li>Rapidly evolving food regulations</li>
+            <li>Demand for multidisciplinary expertise</li>
+            <li>Gap between academic & industry skills</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-label">Academic Journey</div>
+  <div class="section-title">Education &<br><em>Academic Background</em></div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-dot">🎓</div>
+      <div class="edu-card">
+        <div class="edu-year">2025 – Present</div>
+        <div class="edu-inst">Lovely Professional University</div>
+        <div class="edu-degree">B.Tech Food Technology · 2nd Semester (Ongoing)</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="edu-score">Pursuing</span>
+          <span class="edu-score">LPU NEST Qualified</span>
+          <span class="edu-score">CGPA: In Progress</span>
+        </div>
+        <p style="margin-top:12px; font-size:0.83rem; color: var(--text-muted); line-height:1.6;">
+          Core courses: Food Chemistry, Food Microbiology, Food Processing & Preservation, 
+          Nutrition Science, Food Safety Regulations. Active NPTEL SWAYAM participant.
+        </p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot">📚</div>
+      <div class="edu-card">
+        <div class="edu-year">2025 | LPU NEST Examination</div>
+        <div class="edu-inst">LPU National Entrance & Scholarship Test</div>
+        <div class="edu-degree">University Entrance Examination · Qualified</div>
+        <span class="edu-score">Qualified for B.Tech Program</span>
+        <p style="margin-top:12px; font-size:0.83rem; color: var(--text-muted); line-height:1.6;">
+          Cleared the LPU NEST, demonstrating aptitude and readiness for a rigorous 
+          technology-based undergraduate program.
+        </p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot">🏫</div>
+      <div class="edu-card">
+        <div class="edu-year">Class XII Board</div>
+        <div class="edu-inst">Senior Secondary Education (12th Standard)</div>
+        <div class="edu-degree">Science Stream · HP Board (HPBOSE)</div>
+        <span class="edu-score">Completed 2024</span>
+        <p style="margin-top:12px; font-size:0.83rem; color: var(--text-muted); line-height:1.6;">
+          Subjects: Physics, Chemistry, Biology. Developed analytical foundation 
+          essential for Food Technology studies.
+        </p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot">🏛️</div>
+      <div class="edu-card">
+        <div class="edu-year">Class X Board</div>
+        <div class="edu-inst">Secondary Education (10th Standard)</div>
+        <div class="edu-degree">All Subjects · CBSE Board</div>
+        <span class="edu-score">Completed 2022</span>
+        <p style="margin-top:12px; font-size:0.83rem; color: var(--text-muted); line-height:1.6;">
+          Built a strong foundational understanding of Sciences, 
+          forming the basis for further academic pursuits.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications &<br><em>Recommended Courses</em></div>
+  <div class="cert-grid">
+    <!-- EARNED CERTS WITH REAL IMAGES -->
+    <div class="cert-card cert-earned" style="padding:0; overflow:hidden; grid-column: span 1;">
+      <div style="position:relative;">
+        <img src="https://drivemcp.googleapis.com/mcp/v1" alt="" style="display:none;">
+        <div style="background: rgba(255,255,255,0.04); padding: 20px 20px 0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span class="cert-tag" style="background:rgba(201,168,76,0.3); border-color:var(--gold);">Earned ✓</span>
+            <span style="font-size:0.65rem; color:var(--sage); letter-spacing:0.08em;">NOV 2, 2025</span>
+          </div>
+        </div>
+        <!-- Certificate preview styled card -->
+        <div style="margin: 0 20px 20px; background:white; border-radius:6px; padding:18px; position:relative;">
+          <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#888; margin-bottom:6px;">Certificate of Completion</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:700; color:#111; line-height:1.3; margin-bottom:8px;">Diploma in Food Safety Training — Safe Practice & Procedures</div>
+          <div style="font-size:0.72rem; color:#555; margin-bottom:4px;">Instructor: HeartbeatsZ Academy, UK</div>
+          <div style="font-size:0.72rem; color:#555; margin-bottom:10px;">Duration: 4.5 total hours</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="font-size:1.1rem;">🎓</div>
+            <div style="font-size:0.78rem; font-weight:700; color:#111; letter-spacing:0.06em;">KHUSHI KALRA</div>
+          </div>
+          <div style="position:absolute; top:12px; right:12px; font-size:1.5rem; opacity:0.15;">ü</div>
+          <div style="margin-top:10px; padding-top:10px; border-top:1px solid #eee;">
+            <div style="font-size:0.6rem; color:#aaa; word-break:break-all;">Cert: UC-14aea494-f2be-46b3-80f9-f1d6abc56d3f</div>
+          </div>
+          <!-- Udemy branding strip -->
+          <div style="position:absolute; top:12px; right:12px;">
+            <div style="background:#a435f0; color:white; font-size:0.6rem; font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.05em;">udemy</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 20px 20px;">
+        <div class="cert-name">Diploma in Food Safety Training</div>
+        <div class="cert-issuer">Udemy · HeartbeatsZ Academy, UK</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-earned" style="padding:0; overflow:hidden; grid-column: span 1;">
+      <div style="background: rgba(255,255,255,0.04); padding: 20px 20px 0;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <span class="cert-tag" style="background:rgba(201,168,76,0.3); border-color:var(--gold);">Earned ✓</span>
+          <span style="font-size:0.65rem; color:var(--sage); letter-spacing:0.08em;">NOV 2, 2025</span>
+        </div>
+      </div>
+      <!-- LinkedIn certificate styled preview -->
+      <div style="margin: 0 20px 20px; background:white; border-radius:6px; padding:18px; position:relative; border-top: 4px solid #0a66c2;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+          <div style="background:#0a66c2; color:white; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:0.04em;">Linked<span style="background:white;color:#0a66c2;padding:1px 3px;border-radius:2px;margin-left:1px;">in</span></div>
+          <div style="font-size:0.65rem; color:#888; letter-spacing:0.08em;">Learning</div>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; color:#111; margin-bottom:8px;">Time Management Tips</div>
+        <div style="font-size:0.72rem; color:#555; margin-bottom:4px;">Completed by Khushi Kalra</div>
+        <div style="font-size:0.72rem; color:#555; margin-bottom:8px;">Duration: 7 hours 51 minutes</div>
+        <div style="font-size:0.68rem; color:#0a66c2; font-weight:600; background:rgba(10,102,194,0.08); display:inline-block; padding:3px 10px; border-radius:20px; margin-bottom:8px;">Time Management</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:8px; padding-top:8px; border-top:1px solid #eee;">
+          <div style="font-size:0.6rem; color:#aaa;">Shea Hanson, Head of Learning Content Strategy</div>
+          <div style="width:28px; height:28px; background:#0a66c2; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:0.6rem; font-weight:700; flex-shrink:0;">in</div>
+        </div>
+      </div>
+      <div style="padding:0 20px 20px;">
+        <div class="cert-name">Time Management Tips</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">📡</div>
+      <div class="cert-name">NPTEL SWAYAM Examination</div>
+      <div class="cert-issuer">IIT / NPTEL India</div>
+      <span class="cert-tag">Appeared ✓</span>
+    </div>
+    <!-- Recommended -->
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">🔬</div>
+      <div class="cert-name">HACCP Principles & Applications</div>
+      <div class="cert-issuer">IAFP / Coursera</div>
+      <span class="cert-tag">Priority — QC/QA Core</span>
+    </div>
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">🇮🇳</div>
+      <div class="cert-name">FSSAI Food Safety Supervisor Certification</div>
+      <div class="cert-issuer">FSSAI / FoSTaC</div>
+      <span class="cert-tag">Priority — Industry Standard</span>
+    </div>
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">🌐</div>
+      <div class="cert-name">ISO 22000 / FSSC 22000 Awareness</div>
+      <div class="cert-issuer">BSI / SGS / Coursera</div>
+      <span class="cert-tag">Advanced — QMS</span>
+    </div>
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">📊</div>
+      <div class="cert-name">Statistical Quality Control (SQC)</div>
+      <div class="cert-issuer">NPTEL SWAYAM / edX</div>
+      <span class="cert-tag">Analytics — QC Tool</span>
+    </div>
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">🧪</div>
+      <div class="cert-name">GMP & GHP Compliance in Food Industry</div>
+      <div class="cert-issuer">Alison / WHO / Coursera</div>
+      <span class="cert-tag">Core QA Practice</span>
+    </div>
+    <div class="cert-card cert-recommended">
+      <span class="rec-label">★ Recommended</span>
+      <div class="cert-icon">🤝</div>
+      <div class="cert-name">Leadership & Team Management</div>
+      <div class="cert-issuer">LinkedIn Learning / Coursera</div>
+      <span class="cert-tag">Soft Skills</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Professional & Academic Experience</div>
+  <div class="section-title">Experience &<br><em>Leadership Roles</em></div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-org">Vibranta — LPU Student Organization</div>
+      <div class="exp-role">Event Management Coordinator</div>
+      <div class="exp-period">2024 – Present</div>
+      <div class="exp-desc">
+        Actively managing and coordinating university-level events within Vibranta, 
+        one of LPU's premier student organizations. Responsible for logistics planning, 
+        team coordination, stakeholder communication, and ensuring smooth event execution 
+        across multiple large-scale university functions.
+      </div>
+      <div class="exp-tags">
+        <span class="exp-tag">Event Planning</span>
+        <span class="exp-tag">Team Leadership</span>
+        <span class="exp-tag">Logistics</span>
+        <span class="exp-tag">Communication</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-org">NPTEL SWAYAM — IIT Network</div>
+      <div class="exp-role">Online Course Participant</div>
+      <div class="exp-period">2024 – 2025</div>
+      <div class="exp-desc">
+        Enrolled in and appeared for NPTEL SWAYAM certification examination, 
+        demonstrating initiative in self-directed learning beyond the standard curriculum. 
+        NPTEL courses are IIT-quality and nationally recognized for technical excellence.
+      </div>
+      <div class="exp-tags">
+        <span class="exp-tag">Self-Learning</span>
+        <span class="exp-tag">Technical Coursework</span>
+        <span class="exp-tag">IIT Certified</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-org">Agriculture Block — LPU</div>
+      <div class="exp-role">Event Participant & Contributor</div>
+      <div class="exp-period">2024 – 2025</div>
+      <div class="exp-desc">
+        Participated in events and activities conducted in LPU's Agriculture Block, 
+        gaining exposure to agri-food systems, crop science interactions, and the 
+        upstream food supply chain — directly relevant to food quality and safety at source.
+      </div>
+      <div class="exp-tags">
+        <span class="exp-tag">Agri-Food Systems</span>
+        <span class="exp-tag">Field Exposure</span>
+        <span class="exp-tag">Food Supply Chain</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-org">Communication Development — Personal Initiative</div>
+      <div class="exp-role">Public Speaking & Communication Practice</div>
+      <div class="exp-period">Ongoing</div>
+      <div class="exp-desc">
+        Proactively working on verbal and written communication skills through 
+        event hosting, inter-personal engagement in Vibranta, and continuous 
+        practice — a critical competency for QC/QA reporting, audits, and team leadership.
+      </div>
+      <div class="exp-tags">
+        <span class="exp-tag">Public Speaking</span>
+        <span class="exp-tag">Professional Writing</span>
+        <span class="exp-tag">Active Listening</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">Competencies</div>
+  <div class="section-title">Skills &<br><em>Technical Competencies</em></div>
+  <div class="skills-container">
+    <div>
+      <div class="skill-group-title">Technical Skills — QC/QA Domain</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Food Safety Principles (HACCP, GMP)</span><span class="skill-bar-pct">35%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">FSSAI Regulations & Compliance</span><span class="skill-bar-pct">30%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:30%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Food Chemistry & Microbiology</span><span class="skill-bar-pct">32%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:32%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Food Processing & Preservation</span><span class="skill-bar-pct">28%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:28%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Quality Management Systems (ISO basics)</span><span class="skill-bar-pct">20%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:20%"></div></div>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:40px;">Computer & Digital Tools (Learning Phase)</div>
+      <div class="stat-tools">
+        <div class="stat-tool">
+          <div class="stat-tool-icon">📊</div>
+          <div><div class="stat-tool-name">MS Excel</div><div class="stat-tool-desc">Data Entry & Basic Charts</div></div>
+        </div>
+        <div class="stat-tool">
+          <div class="stat-tool-icon">📑</div>
+          <div><div class="stat-tool-name">MS Word</div><div class="stat-tool-desc">Documentation & Reports</div></div>
+        </div>
+        <div class="stat-tool">
+          <div class="stat-tool-icon">📽️</div>
+          <div><div class="stat-tool-name">MS PowerPoint</div><div class="stat-tool-desc">Presentations & Slides</div></div>
+        </div>
+        <div class="stat-tool">
+          <div class="stat-tool-icon">💻</div>
+          <div><div class="stat-tool-name">C Language</div><div class="stat-tool-desc">Programming — Learning</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="soft-skills">
+        <span class="soft-pill">Event Management</span>
+        <span class="soft-pill">Team Coordination</span>
+        <span class="soft-pill">Communication</span>
+        <span class="soft-pill">Time Management</span>
+        <span class="soft-pill">Problem Solving</span>
+        <span class="soft-pill">Attention to Detail</span>
+        <span class="soft-pill">Leadership</span>
+        <span class="soft-pill">Critical Thinking</span>
+        <span class="soft-pill">Adaptability</span>
+        <span class="soft-pill">Public Speaking</span>
+        <span class="soft-pill">Report Writing</span>
+        <span class="soft-pill">Active Listening</span>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:40px;">Leadership & Interpersonal</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Event Planning & Coordination</span><span class="skill-bar-pct">70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Team Leadership</span><span class="skill-bar-pct">60%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Verbal Communication</span><span class="skill-bar-pct">58%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:58%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Written Communication</span><span class="skill-bar-pct">55%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="skill-group-title" style="margin-top:40px;">Languages</div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="skill-bar-item" style="margin-bottom:0;">
+          <div class="skill-bar-header"><span class="skill-bar-name">Hindi</span><span class="skill-bar-pct" style="color:var(--deep-green);">Native</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="skill-bar-item" style="margin-bottom:0;">
+          <div class="skill-bar-header"><span class="skill-bar-name">English</span><span class="skill-bar-pct" style="color:var(--deep-green);">Professional</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section style="background: var(--deep-green); padding: 80px 80px;" id="hobbies">
+  <div class="section-label" style="color:var(--gold);">Personal Interests</div>
+  <div class="section-title" style="color:#fff; margin-bottom:40px;">Hobbies &<br><em style="color:var(--gold-light);">What I Love</em></div>
+  <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:20px;">
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:28px 20px; text-align:center; transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <div style="font-size:2.2rem; margin-bottom:14px;">🍳</div>
+      <div style="color:#fff; font-weight:600; font-size:0.9rem; margin-bottom:6px;">Cooking</div>
+      <div style="color:var(--sage); font-size:0.75rem; line-height:1.5;">Experimenting with recipes & food combinations</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:28px 20px; text-align:center; transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <div style="font-size:2.2rem; margin-bottom:14px;">📚</div>
+      <div style="color:#fff; font-weight:600; font-size:0.9rem; margin-bottom:6px;">Reading</div>
+      <div style="color:var(--sage); font-size:0.75rem; line-height:1.5;">Food science articles & self-development books</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:28px 20px; text-align:center; transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <div style="font-size:2.2rem; margin-bottom:14px;">🎨</div>
+      <div style="color:#fff; font-weight:600; font-size:0.9rem; margin-bottom:6px;">Creative Arts</div>
+      <div style="color:var(--sage); font-size:0.75rem; line-height:1.5;">Drawing, sketching & creative expression</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:28px 20px; text-align:center; transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <div style="font-size:2.2rem; margin-bottom:14px;">🌿</div>
+      <div style="color:#fff; font-weight:600; font-size:0.9rem; margin-bottom:6px;">Nature & Travel</div>
+      <div style="color:var(--sage); font-size:0.75rem; line-height:1.5;">Exploring nature, farms & food origins</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:28px 20px; text-align:center; transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <div style="font-size:2.2rem; margin-bottom:14px;">🎤</div>
+      <div style="color:#fff; font-weight:600; font-size:0.9rem; margin-bottom:6px;">Public Speaking</div>
+      <div style="color:var(--sage); font-size:0.75rem; line-height:1.5;">Event hosting & confident communication</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities">
+  <div class="section-label">Engagement</div>
+  <div class="section-title">Curricular, Co-Curricular<br>& <em>Extra-Curricular Activities</em></div>
+  <div class="activities-grid">
+    <div class="activity-card">
+      <span class="activity-type type-curricular">Curricular</span>
+      <div class="activity-name">NPTEL SWAYAM Coursework</div>
+      <div class="activity-desc">Enrolled and appeared for NPTEL SWAYAM examination, pursuing IIT-quality technical content beyond the standard university syllabus.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-curricular">Curricular</span>
+      <div class="activity-name">Food Safety & Hygiene Study</div>
+      <div class="activity-desc">Active engagement in core B.Tech subjects: Food Chemistry, Food Microbiology, Food Safety Regulations — forming the QC/QA knowledge base.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-curricular">Curricular</span>
+      <div class="activity-name">Udemy Food Safety Diploma</div>
+      <div class="activity-desc">Completed industry-recognized Diploma in Food Safety & Training covering safe practices and food handling procedures as supplementary learning.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-co">Co-Curricular</span>
+      <div class="activity-name">Vibranta Event Management</div>
+      <div class="activity-desc">Serving as Event Coordinator at LPU's Vibranta organization — managing logistics, coordinating teams, and leading multiple university-level events.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-co">Co-Curricular</span>
+      <div class="activity-name">Agriculture Block Events</div>
+      <div class="activity-desc">Participated in activities organized in LPU's Agriculture Block, gaining exposure to food systems, agricultural science, and supply chain fundamentals.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-co">Co-Curricular</span>
+      <div class="activity-name">Communication Skill Building</div>
+      <div class="activity-desc">Actively developing verbal and written communication through event hosting, inter-personal engagement, and structured practice sessions within Vibranta.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-extra">Extra-Curricular</span>
+      <div class="activity-name">LinkedIn Learning — Time Management</div>
+      <div class="activity-desc">Earned LinkedIn Time Management certificate, demonstrating initiative in professional development beyond academic requirements.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-extra">Extra-Curricular</span>
+      <div class="activity-name">Event Leadership (5+ Events)</div>
+      <div class="activity-desc">Successfully organized and led multiple large-scale events at university level, developing crisis management, stakeholder coordination, and execution skills.</div>
+    </div>
+    <div class="activity-card">
+      <span class="activity-type type-extra">Extra-Curricular</span>
+      <div class="activity-name">Industry Awareness & Research</div>
+      <div class="activity-desc">Continuous self-study of food industry trends, FSSAI regulations, and QC/QA standards through industry publications and online resources.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="section-label">Career Vision</div>
+  <div class="section-title">My Future<br><em>Career Roadmap</em></div>
+  <div class="roadmap-timeline">
+    <div class="roadmap-step">
+      <div class="roadmap-dot">🌱</div>
+      <div class="roadmap-phase">Year 1 · 2025–2026</div>
+      <div class="roadmap-title">Foundation Building</div>
+      <div class="roadmap-detail">Complete B.Tech Year 1. Earn FSSAI FoSTaC, HACCP, ISO 22000 awareness certifications. Build digital and statistical tools proficiency.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="roadmap-dot">🔬</div>
+      <div class="roadmap-phase">Year 2 · 2026–2027</div>
+      <div class="roadmap-title">Internship & Lab Exposure</div>
+      <div class="roadmap-detail">Complete food industry internship in QC/QA department. Gain hands-on experience in HACCP audits, lab testing, and quality documentation.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="roadmap-dot">🏆</div>
+      <div class="roadmap-phase">Year 3 · 2027–2028</div>
+      <div class="roadmap-title">Specialization</div>
+      <div class="roadmap-detail">Deep-dive into QC/QA specialization. Pursue Lead Auditor ISO 22000 or Six Sigma Green Belt. Target industry projects and research work.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="roadmap-dot">🚀</div>
+      <div class="roadmap-phase">Year 4 · 2028–2029</div>
+      <div class="roadmap-title">Graduate & Launch</div>
+      <div class="roadmap-detail">Graduate B.Tech 2029. Establish as QC/QA professional or Regulatory Affairs Specialist. Potentially pursue M.Tech or MBA in Food Business Management.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">Contact &<br><em>Let's Connect</em></div>
+  <div class="contact-inner">
+    <div class="contact-text">
+      <p>
+        I am always open to connecting with food industry professionals, mentors, 
+        fellow students, and organizations aligned with food quality and safety. 
+        Whether you're looking for a passionate intern, a collaborative peer, 
+        or simply want to share knowledge — I would love to hear from you.
+      </p>
+      <p style="margin-top:16px;">
+        I am actively seeking <strong style="color:var(--deep-green);">internship opportunities</strong> 
+        in QC/QA, food safety, and food processing sectors starting Summer 2026.
+      </p>
+    </div>
+    <div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">🎓</div>
+          <div>
+            <div class="contact-item-label">University</div>
+            <div class="contact-item-val">Lovely Professional University, Phagwara, Punjab</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Phagwara, Punjab, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-val">linkedin.com/in/khushi-kalra</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🎯</div>
+          <div>
+            <div class="contact-item-label">Seeking</div>
+            <div class="contact-item-val">QC/QA Internship · Food Safety Mentorship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Khushi Kalra</div>
+  <p>B.Tech Food Technology · Lovely Professional University · 2025–2029</p>
+  <p>Quality Control & Quality Assurance | Food Safety Enthusiast</p>
+</footer>
+
+<script>
+  // Scroll-based fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.edu-card, .cert-card, .exp-card, .activity-card, .swot-card, .stat-tool, .soft-pill').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
